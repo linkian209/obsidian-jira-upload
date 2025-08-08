@@ -1,16 +1,34 @@
-# Obsidian Sample Plugin
+# Obsidian JIRA Upload Plugin
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+An Obsidian plugin that enables seamless uploading of notes to JIRA issues as attachments.
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+## Features (Planned)
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open Sample Modal" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
+- Upload current note to JIRA issues as attachments
+- Support for both JIRA Cloud and Server/Data Center
+- Secure API token authentication
+- Configurable JIRA instance settings
+- Multiple export formats (Markdown, HTML, PDF)
+- Batch upload capabilities
+- Integration with Obsidian's command palette
+- Status notifications and progress tracking
+
+## JIRA API Integration
+
+This plugin leverages the JIRA REST API for file attachment operations:
+
+### Supported JIRA Versions
+- **JIRA Cloud**: REST API v3 (`/rest/api/3/issue/{issueIdOrKey}/attachments`)
+- **JIRA Server/Data Center**: REST API v2 (`/rest/api/2/issue/{issueIdOrKey}/attachments`)
+
+### Authentication Methods
+- **JIRA Cloud**: API Token authentication (email + token)
+- **JIRA Server**: Personal Access Tokens or Basic Authentication
+
+### Key Requirements
+- Valid JIRA account with "Browse projects" and "Edit issues" permissions
+- API token/credentials configured in plugin settings
+- Target JIRA issues must exist and be accessible
 
 ## First time developing plugins?
 
